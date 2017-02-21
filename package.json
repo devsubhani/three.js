@@ -27,11 +27,11 @@
     "extends": "mdcs"
   },
   "scripts": {
-    "build": "rollup -c",
-    "build-test": "rollup -c test/rollup.unit.config.js",
-    "build-uglify": "rollup -c && uglifyjs build/three.js -cm --preamble \"// threejs.org/license\" > build/three.min.js",
-    "build-closure": "rollup -c && java -jar utils/build/compiler/closure-compiler-v20160713.jar --warning_level=VERBOSE --jscomp_off=globalThis --jscomp_off=checkTypes --externs utils/build/externs.js --language_in=ECMASCRIPT5_STRICT --js build/three.js --js_output_file build/three.min.js",
-    "dev": "rollup -c -w",
+    "build": "node init && rollup -c",
+    "build-test": "node init && rollup -c test/rollup.unit.config.js",
+    "build-uglify": "node init && rollup -c && uglifyjs build/three.js -cm --preamble \"// threejs.org/license\" > build/three.min.js",
+    "build-closure": "node init && rollup -c && java -jar utils/build/compiler/closure-compiler-v20160713.jar --warning_level=VERBOSE --jscomp_off=globalThis --jscomp_off=checkTypes --externs utils/build/externs.js --language_in=ECMASCRIPT5_STRICT --js build/three.js --js_output_file build/three.min.js",
+    "dev": "node init && rollup -c -w",
     "lint": "eslint src",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
